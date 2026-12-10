@@ -1,0 +1,8 @@
+{
+	"aliases": {
+		"lib": "lib",
+		"src": "src",
+		"classes": "src/classes",
+		"config": "src/configurations"
+	}
+}

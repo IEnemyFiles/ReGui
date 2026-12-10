@@ -304,6 +304,16 @@ function ReGui:CheckImportState()
 		end)
 	end
 
+	--// Fallback: local model exported to the executor workspace folder
+	--// (see assets/README.md). Needs isfile + getcustomasset.
+	if not Success or not Prefabs then
+		Success, Prefabs = pcall(function()
+			local File = "ReGui-Prefabs.rbxm"
+			assert(isfile and getcustomasset and isfile(File), "no local prefabs file")
+			return Wrappers:NewReference(game:GetObjects(getcustomasset(File))[1])
+		end)
+	end
+
 	--// Clear error instead of a confusing "attempt to index nil" later on
 	if not Success or not Prefabs then
 		warn(`[ReGui] Failed to load the UI prefabs from {PrefabsAssetUrl}. `

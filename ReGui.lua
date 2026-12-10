@@ -925,7 +925,7 @@ UpdateWindowFocuses()end)local p=function()local p,q=self.TooltipsContainer,#m>0
 p.Visible=q if not q then return end local r,s=aa:GetMouseLocation()local t=n.
 AbsolutePosition p.Position=UDim2.fromOffset(r-t.X+i,s-t.Y+i)end c.RenderStepped
 :Connect(p)end function aa:CheckImportState()if self.Initialised then return end
-local g=self.PrefabsId local h=ad:CheckAssetUrl(g)local i,m=pcall(function() return ad:NewReference(d:LoadLocalAsset(h))end)if not i or not m then i,m=pcall(function() return ad:NewReference(game:GetObjects(h)[1])end)end if not i or not m then warn('[ReGui] Failed to load the UI prefabs from '..tostring(h)..'. Check that ReGui.PrefabsId points to a public asset your executor can load.')m=nil end self:Init{Prefabs=m}
+local g=self.PrefabsId local h=ad:CheckAssetUrl(g)local i,m=pcall(function() return ad:NewReference(d:LoadLocalAsset(h))end)if not i or not m then i,m=pcall(function() return ad:NewReference(game:GetObjects(h)[1])end)end if not i or not m then i,m=pcall(function() local f='ReGui-Prefabs.rbxm' assert(isfile and getcustomasset and isfile(f),'no local prefabs file') return ad:NewReference(game:GetObjects(getcustomasset(f))[1])end)end if not i or not m then warn('[ReGui] Failed to load the UI prefabs from '..tostring(h)..'. Check that ReGui.PrefabsId points to a public asset your executor can load.')m=nil end self:Init{Prefabs=m}
 end function aa:GetVersion()return self.Version end function aa:IsMobileDevice()
 return b.TouchEnabled end function aa:IsConsoleDevice()return b.GamepadEnabled
 end function aa:GetScreenSize()return workspace.CurrentCamera.ViewportSize end

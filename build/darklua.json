@@ -1,13 +1,19 @@
 {
-    "generator": "dense",
-    "bundle": {
-        "modules_identifier": "__DIST",
-        "require_mode": {
+	"generator": "dense",
+	"bundle": {
+		"modules_identifier": "__DIST",
+		"require_mode": {
 			"name": "path",
-			"use_luau_configuration": true
+			"use_luau_configuration": true,
+			"sources": {
+				"@lib": "./lib",
+				"@src": "./src",
+				"@classes": "./src/classes",
+				"@config": "./src/configurations"
+			}
 		}
-    },
-    "rules": [
+	},
+	"rules": [
 		"convert_local_function_to_assign",
 		"convert_index_to_field",
 		"compute_expression",
