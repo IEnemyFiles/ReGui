@@ -1,4 +1,4 @@
-name: Build and release ReGui
+name: Build ReGui
 
 on:
   push:
