@@ -1,0 +1,54 @@
+name: Build and release ReGui
+
+on:
+  push:
+    tags: ["v*"]            # git tag v1.0.0 && git push origin v1.0.0
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v1.0.0)"
+        required: true
+
+permissions:
+  contents: write           # needed to create the release
+
+env:
+  DARKLUA_VERSION: "0.16.0"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install darklua
+        run: |
+          curl -fsSL -o darklua.zip \
+            "https://github.com/seaofvoices/darklua/releases/download/v${DARKLUA_VERSION}/darklua-linux-x86_64.zip"
+          unzip -q darklua.zip
+          chmod +x darklua
+          sudo mv darklua /usr/local/bin/darklua
+          darklua --version
+
+      - name: Build (minified + readable)
+        run: |
+          darklua process src/Init.lua ReGui.lua       --config build/darklua.json
+          darklua process src/Init.lua ReGui.debug.lua --config build/darklua_debug.json
+          ls -la ReGui*.lua
+
+      - name: Sanity check output
+        run: |
+          test -s ReGui.lua
+          grep -q "PrefabsId" ReGui.lua
+          ! grep -q "PrefabsId=0," ReGui.lua   # catches the broken prefab id
+
+      - name: Upload to release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.tag || github.ref_name }}
+          name: ReGui ${{ github.event.inputs.tag || github.ref_name }}
+          generate_release_notes: true
+          files: |
+            ReGui.lua
+            ReGui.debug.lua
+            assets/ReGui-Prefabs.rbxm
