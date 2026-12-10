@@ -1,4 +1,4 @@
-name: Build ReGui
+name: Build and release ReGui
 
 on:
   push:
@@ -52,3 +52,4 @@ jobs:
             ReGui.lua
             ReGui.debug.lua
             assets/ReGui-Prefabs.rbxm
+            
